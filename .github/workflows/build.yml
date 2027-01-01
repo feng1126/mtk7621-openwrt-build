@@ -36,7 +36,7 @@ jobs:
         run: |
           git init openwrt
           git -C openwrt remote add origin https://github.com/openwrt/openwrt.git
-          git -C openwrt fetch --depth=1 origin refs/heads/openwrt-22.03
+          git -C openwrt fetch --depth=1 origin 4e1d1b7df0ce6fa96d7462dc883917682f428046
           git -C openwrt checkout --detach FETCH_HEAD
           test "$(git -C openwrt rev-parse HEAD)" = 4e1d1b7df0ce6fa96d7462dc883917682f428046
           git -C openwrt apply --check "$GITHUB_WORKSPACE/patches/newifi-d2-vendor-wifi.patch"
