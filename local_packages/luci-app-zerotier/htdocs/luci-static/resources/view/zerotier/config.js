@@ -9,7 +9,6 @@
 'require rpc';
 'require uci';
 'require view';
-'require tools.widgets as widgets';
 
 const callServiceList = rpc.declare({
 	object: 'service',
@@ -65,9 +64,15 @@ return view.extend({
 			]);
 		}
 
-		s = m.section(form.NamedSection, 'global', 'zerotier', _('Global configuration'));
+		s = m.section(form.TypedSection, 'zerotier', _('ZeroTier configuration'));
+		s.anonymous = true;
+		s.addremove = true;
 
 		o = s.option(form.Flag, 'enabled', _('Enable'));
+
+		o = s.option(form.DynamicList, 'join', _('Network IDs'));
+		o.datatype = 'and(hexstring,minlength(16),maxlength(16))';
+		o.rmempty = false;
 
 		o = s.option(form.Flag, '_lan_forward', '允许局域网访问 ZeroTier',
 			'启用 LAN 到 ZeroTier 的转发及 IPv4 地址伪装。自动使用实际接口地址和路由，无需填写 IP 或网关；不开放 ZeroTier 主动访问 LAN。保存并应用后生效。');
@@ -97,7 +102,7 @@ return view.extend({
 		o = s.option(form.Value, 'secret', _('Client secret'));
 		o.password = true;
 
-		o = s.option(form.Value, 'local_conf_path', _('Local config path'),
+		o = s.option(form.Value, 'local_conf', _('Local config path'),
 			_('Path of the optional file local.conf (see <a target="_blank" href="%s">documentation</a>).').format(
 				'https://docs.zerotier.com/config/#local-configuration-options'));
 		o.value('/etc/zerotier.conf');
@@ -120,63 +125,6 @@ return view.extend({
 		o.onclick = function() {
 			window.open("https://my.zerotier.com/network", '_blank');
 		}
-
-		s = m.section(form.GridSection, 'network', _('Network configuration'));
-		s.addremove = true;
-		s.rowcolors = true;
-		s.sortable = true;
-		s.nodescriptions = true;
-
-		o = s.option(form.Flag, 'enabled', _('Enable'));
-		o.default = o.enabled;
-		o.editable = true;
-
-		o = s.option(form.Value, 'id', _('Network ID'));
-		o.rmempty = false;
-		o.width = '20%';
-
-		o = s.option(form.Flag, 'allow_managed', _('Allow managed IP/route'),
-			_('Allow ZeroTier to set IP addresses and routes (local/private ranges only).'));
-		o.default = o.enabled;
-		o.editable = true;
-
-		o = s.option(form.Flag, 'allow_global', _('Allow global IP/route'),
-			_('Allow ZeroTier to set global/public/not-private range IPs and routes.'));
-		o.editable = true;
-
-		o = s.option(form.Flag, 'allow_default', _('Allow default route'),
-			_('Allow ZeroTier to set the default route on the system.'));
-		o.editable = true;
-
-		o = s.option(form.Flag, 'allow_dns', _('Allow DNS'),
-			_('Allow ZeroTier to set DNS servers.'));
-		o.editable = true;
-
-		o = s.option(form.Flag, 'fw_allow_input', _('Allow input'),
-			_('Allow input traffic from the ZeroTier network.'));
-		o.editable = true;
-
-		o = s.option(form.Flag, 'fw_allow_forward', _('Allow forward'),
-			_('Allow forward traffic from/to the ZeroTier network.'));
-		o.editable = true;
-
-		o = s.option(widgets.DeviceSelect, 'fw_forward_ifaces', _('Forward interfaces'),
-			_('Leave empty for all.'));
-		o.multiple = true;
-		o.noaliases = true;
-		o.depends('fw_allow_forward', '1');
-		o.modalonly = true;
-
-		o = s.option(form.Flag, 'fw_allow_masq', _('Masquerading'),
-			_('Enable network address and port translation (NAT) for outbound traffic for this network.'));
-		o.editable = true;
-
-		o = s.option(widgets.DeviceSelect, 'fw_masq_ifaces', _('Masquerade interfaces'),
-			_('Leave empty for all.'));
-		o.multiple = true;
-		o.noaliases = true;
-		o.depends('fw_allow_masq', '1');
-		o.modalonly = true;
 
 		return m.render();
 	}
