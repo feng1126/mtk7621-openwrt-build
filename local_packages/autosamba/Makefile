@@ -1,18 +1,27 @@
+#
+# Copyright (C) 2010-2011 OpenWrt.org
+#
+# This is free software, licensed under the GNU General Public License v2.
+# See /LICENSE for more information.
+#
+
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=autosamba
 PKG_VERSION:=1
-PKG_RELEASE:=1
-PKG_LICENSE:=GPL-2.0-only
+PKG_RELEASE:=12
 
 include $(INCLUDE_DIR)/package.mk
 
 define Package/autosamba
-  SECTION:=net
-  CATEGORY:=Network
-  TITLE:=Automatic Samba shares for USB volumes
-  DEPENDS:=+automount +samba4-server +luci-app-samba4 +wsdd2
+  TITLE:=Samba autoconfig hotplug script.
+  MAINTAINER:=Lean
+  DEPENDS:=+luci-app-samba4 +wsdd2
   PKGARCH:=all
+endef
+
+define Package/autosamba/description
+  A hotplug script to config Samba share automatically.
 endef
 
 define Build/Compile
