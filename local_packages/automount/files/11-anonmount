@@ -1,0 +1,9 @@
+#!/bin/sh
+
+if ! uci -q get 'fstab.@global[0]' >/dev/null; then
+	uci add fstab global >/dev/null
+fi
+uci set 'fstab.@global[0].anon_mount=1'
+uci set 'fstab.@global[0].auto_mount=1'
+uci commit fstab
+exit 0

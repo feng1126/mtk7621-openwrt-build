@@ -72,9 +72,8 @@ jobs:
             CONFIG_PACKAGE_kmod-fs-exfat=y \
             CONFIG_PACKAGE_kmod-fs-ext4=y \
             CONFIG_PACKAGE_usbutils=y \
-            CONFIG_PACKAGE_blockd=y \
-            CONFIG_PACKAGE_ksmbd-server=y \
-            CONFIG_PACKAGE_luci-app-ksmbd=y \
+            CONFIG_PACKAGE_automount=y \
+            CONFIG_PACKAGE_autosamba=y \
             CONFIG_PACKAGE_natmapt=y \
             CONFIG_PACKAGE_ddnsto=y \
             CONFIG_PACKAGE_luci-app-ddnsto=y \

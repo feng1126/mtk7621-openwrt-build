@@ -1,0 +1,30 @@
+#!/bin/sh
+
+# Based on package/emortal/autosamba in padavanonly/immortalwrt-mt798x-6.6.
+# Original script copyright D-Team Technology Co., Ltd. (Vic).
+
+device=${DEVPATH##*/}
+case "$device" in
+	sd[a-z][0-9]* ) DEVNAME="/dev/$device" ;;
+	* ) exit 0 ;;
+esac
+
+section="usb_$device"
+case "$ACTION" in
+	add)
+		mountpoint=$(awk -v dev="$DEVNAME" '$1 == dev && $2 ~ /^\/mnt\// { print $2; exit }' /proc/mounts)
+		[ -n "$mountpoint" ] || exit 0
+		uci set "samba4.$section=sambashare"
+		uci set "samba4.$section.name=$device"
+		uci set "samba4.$section.path=$mountpoint"
+		uci set "samba4.$section.read_only=yes"
+		uci set "samba4.$section.guest_ok=yes"
+		uci commit samba4
+		/etc/init.d/samba4 reload
+		;;
+	remove)
+		uci -q delete "samba4.$section" || exit 0
+		uci commit samba4
+		/etc/init.d/samba4 reload
+		;;
+esac
