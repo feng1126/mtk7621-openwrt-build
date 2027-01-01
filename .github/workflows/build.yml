@@ -66,6 +66,12 @@ jobs:
             CONFIG_PACKAGE_luci-app-mtwifi=y \
             CONFIG_PACKAGE_firewall4=y \
             CONFIG_PACKAGE_kmod-nft-offload=y \
+            CONFIG_PACKAGE_kmod-usb-storage=y \
+            CONFIG_PACKAGE_kmod-usb-storage-uas=y \
+            CONFIG_PACKAGE_kmod-fs-vfat=y \
+            CONFIG_PACKAGE_kmod-fs-exfat=y \
+            CONFIG_PACKAGE_kmod-fs-ext4=y \
+            CONFIG_PACKAGE_usbutils=y \
             CONFIG_PACKAGE_natmapt=y \
             CONFIG_PACKAGE_ddnsto=y \
             CONFIG_PACKAGE_luci-app-ddnsto=y \
