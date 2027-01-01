@@ -1,0 +1,20 @@
+#!/bin/sh /etc/rc.common
+
+START=99
+USE_PROCD=1
+
+attach_wifi() {
+	local iface
+	for iface in ra0 rai0; do
+		ip link show dev "$iface" >/dev/null 2>&1 || continue
+		ip link set dev "$iface" up
+		ip link set dev "$iface" master br-lan
+	done
+}
+
+start_service() {
+	[ -d /sys/class/net/br-lan ] || return 0
+	modprobe mt7603e 2>/dev/null
+	modprobe mt76x2_ap 2>/dev/null
+	attach_wifi
+}

@@ -1,0 +1,6 @@
+#!/bin/sh
+
+[ "$ACTION" = add ] || exit 0
+case "$DEVICENAME" in
+	ra0|rai0) /etc/init.d/mtwifi-lan start ;;
+esac
